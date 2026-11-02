@@ -8,6 +8,7 @@ auto_switch = false
 prefix = "ctrl+s"
 move_tab_previous = "prefix+shift+h"
 move_tab_next = "prefix+shift+l"
+split_horizontal = "prefix+h"
 
 [[keys.command]]
 key = "prefix+minus"
