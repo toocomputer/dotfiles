@@ -95,7 +95,7 @@ source $ZSH/oh-my-zsh.sh
 alias bear="/Applications/Bear.app/Contents/MacOS/bearcli"
 alias bozo="cd '$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Bozoworks'"
 alias breeze="v ~/.git.scmbrc"
-alias aa="clear"
+alias ff="clear"
 alias caffeine="caffeinate -t 144000 &"
 alias cdvim="cd $HOME/.config/nvim"
 alias chistory="echo "" > ~/.zsh_history & exec $SHELL -l"
