@@ -23,3 +23,5 @@ command = "custom.pane-namer.split-right-named"
 [ui]
 accent = "#b4befe"
 window_title = "{workspace}"
+sidebar_collapsed_mode = "hidden"
+sidebar_start_collapsed = true
