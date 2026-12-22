@@ -117,10 +117,8 @@ alias kb="v $HOME/Library/Application\ Support/Code/User/keybindings.json"
 alias launch="cd; ~/projects/launch"
 alias lazy='NVIM_APPNAME=lazyvim nvim'
 alias live="live-server"
-alias ll="ls -al"
-alias lt="eza -T -a --icons --color"
-alias ltl="eza -l -T -a --icons --color"
-alias ls="eza --all --icons --group-directories-first --sort=modified -r"
+alias ll="ls -la --group-directories-first"
+alias ls="eza --all --icons --group-directories-first"
 alias mx="tmux attach || tmux new-session"
 alias mymag="cd $HOME/MagProjects/myMag"
 alias omz="omz update"
@@ -274,13 +272,21 @@ fi
 precmd_functions=(${precmd_functions:#prompt_grml_precmd})
 prompt_starship_precmd
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/ekathuria/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/ekathuria/google-cloud-sdk/path.zsh.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/ekathuria/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/ekathuria/google-cloud-sdk/completion.zsh.inc'; fi
-
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
 
+
+# Use tab for autosuggestions when applicable. Fall back
+# to default behavior when not applicable
+function _tab_complete_or_accept_suggestion() {
+    if [[ -n $POSTDISPLAY ]]; then
+        zle autosuggest-accept
+    else
+        zle expand-or-complete
+    fi
+}
+zle -N _tab_complete_or_accept_suggestion
+
+bindkey -M emacs '^I' _tab_complete_or_accept_suggestion
+bindkey -M viins '^I' _tab_complete_or_accept_suggestion
