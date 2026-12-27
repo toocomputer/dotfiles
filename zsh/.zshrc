@@ -137,6 +137,7 @@ alias serve="http-server -o -c-1"
 alias ssd="sudo shutdown now"
 alias sz="source ~/.zshrc"
 alias shot="screencapture -x -T 3 ~/Desktop/sc.png"
+alias tree="eza -T --level=2 --icons=auto -I 'node_modules|.git'"
 alias v='NVIM_APPNAME=lazyvim command nvim'
 alias vite-dir="npx vite-dir"
 alias vscs="cd $HOME/projects/vscs"
